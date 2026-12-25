@@ -5,209 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>برنامه پزشکان - مرکز پزشکی جهاد</title>
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --soft: #f0fdfa;
-      --accent: #1d4ed8;
-    }
+    :root { --bg:#f1f5f9; --card:#ffffff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#0f766e; --soft:#f0fdfa; --accent:#1d4ed8; }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
+    body { margin: 0; font-family: Tahoma, "Vazirmatn", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
     .wrap { max-width: 1080px; margin: 20px auto; padding: 0 14px 56px; }
-    .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%);
-      color: #fff;
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14);
-      margin-bottom: 16px;
-    }
-    .hero-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-      align-items: flex-start;
-    }
+    .hero { background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%); color: #fff; border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.14); margin-bottom: 16px; }
     .hero h1 { margin: 0; font-size: 22px; }
     .hero p { margin: 6px 0 0; font-size: 13px; color: #cbd5e1; }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
-    .btn {
-      border: 1px solid rgba(255,255,255,0.28);
-      background: rgba(255,255,255,0.12);
-      color: #fff;
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 13px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .btn:hover { background: rgba(255,255,255,0.22); }
-    .btn.solid { background: #fff; color: #0f172a; border-color: #fff; font-weight: 600; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .chip {
-      background: rgba(255,255,255,0.14);
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      text-decoration: none;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
-      margin-bottom: 16px;
-    }
+    .chip { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 7px 12px; border-radius: 10px; font-size: 13px; text-decoration: none; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04); margin-bottom: 16px; }
     .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    input, select, textarea {
-      font-family: inherit;
-      font-size: 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 10px;
-      padding: 10px 12px;
-      background: #fff;
-      color: var(--text);
-    }
-    .controls input, .controls select { flex: 1; min-width: 210px; }
+    input, select { flex: 1; min-width: 210px; font-family: inherit; font-size: 14px; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; background: #fff; color: var(--text); }
     .shift-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .pill {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      cursor: pointer;
-    }
-    .pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      font-weight: 600;
-    }
+    .pill { border: 1px solid var(--border); background: #f8fafc; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 12px; cursor: pointer; }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; }
     .count { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
-    }
-    .doc-card {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      background: #fff;
-      transition: transform .15s, box-shadow .15s;
-    }
-    .doc-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .doc-card { border: 1px solid var(--border); border-radius: 14px; padding: 14px; background: #fff; }
     .doc-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
     .doc-row { font-size: 11px; color: var(--muted); background: #f1f5f9; padding: 2px 8px; border-radius: 999px; }
     .badge { font-size: 11px; padding: 2px 9px; border-radius: 999px; font-weight: 600; }
-    .b-blue { background: #eff6ff; color: #1d4ed8; }
-    .b-teal { background: #f0fdfa; color: #0f766e; }
-    .b-amber { background: #fffbeb; color: #b45309; }
-    .b-pink { background: #fdf2f8; color: #be185d; }
-    .b-purple { background: #f5f3ff; color: #6d28d9; }
+    .b-blue { background: #eff6ff; color: #1d4ed8; } .b-teal { background: #f0fdfa; color: #0f766e; } .b-amber { background: #fffbeb; color: #b45309; } .b-pink { background: #fdf2f8; color: #be185d; } .b-purple { background: #f5f3ff; color: #6d28d9; }
     .doc-name { font-weight: 700; font-size: 15px; margin: 4px 0 6px; }
     .doc-days { font-size: 13px; color: var(--muted); }
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      z-index: 50;
-    }
-    .modal.open { display: flex; }
-    .modal-box {
-      background: #fff;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 680px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-    }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-head h3 { margin: 0; font-size: 17px; }
-    .close-btn { border: none; background: #f1f5f9; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-family: inherit; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 12px; }
-    textarea { width: 100%; min-height: 190px; direction: ltr; text-align: left; font-family: Consolas, monospace; font-size: 12px; }
-    .qr-wrap { text-align: center; padding: 12px 0; }
-    .qr-wrap img { border: 1px solid var(--border); border-radius: 12px; padding: 8px; background: #fff; }
-    .btn-dark {
-      border: 1px solid var(--border);
-      background: var(--primary);
-      color: #fff;
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 13px;
-    }
-    .btn-light {
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 13px;
-    }
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 18px;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      opacity: 0;
-      pointer-events: none;
-      transition: .2s;
-      z-index: 99;
-    }
-    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="hero-top">
-        <div>
-          <h1 id="centerName">مرکز پزشکی جهاد</h1>
-          <p id="centerAddress">اهواز، استان خوزستان</p>
-        </div>
-        <div class="actions">
-          <button class="btn solid" type="button" onclick="openQrModal()">QR کد</button>
-          <button class="btn" type="button" onclick="openAdminModal()">ویرایش / مدیریت</button>
-        </div>
-      </div>
+      <h1 id="centerName">مرکز پزشکی جهاد</h1>
+      <p id="centerAddress">اهواز، استان خوزستان</p>
       <div class="chips" id="centerChips"></div>
     </div>
 
@@ -226,118 +54,56 @@
     </div>
   </div>
 
-  <!-- QR Modal -->
-  <div class="modal" id="qrModal">
-    <div class="modal-box" style="max-width:440px;">
-      <div class="modal-head">
-        <h3>ساخت QR کد صفحه</h3>
-        <button class="close-btn" type="button" onclick="closeModal('qrModal')">بستن</button>
-      </div>
-      <p style="font-size:13px;color:#475569;margin-top:0;">آدرس ثابت صفحه را وارد کنید تا QR کد همیشه به آن لینک شود:</p>
-      <input id="qrUrl" style="width:100%;direction:ltr;text-align:left;margin-bottom:10px;" value="https://jahadmed.ir/doctors" />
-      <div style="display:flex;gap:8px;margin-bottom:10px;">
-        <button class="btn-dark" type="button" onclick="renderQR()">ساخت QR</button>
-        <button class="btn-light" type="button" onclick="copyQrUrl()">کپی لینک</button>
-      </div>
-      <div class="qr-wrap" id="qrBox"></div>
-    </div>
-  </div>
-
-  <!-- Admin Modal -->
-  <div class="modal" id="adminModal">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>ویرایش اطلاعات مرکز و پزشکان</h3>
-        <button class="close-btn" type="button" onclick="closeModal('adminModal')">بستن</button>
-      </div>
-      <div class="grid-2">
-        <input id="editName" placeholder="نام مرکز" />
-        <input id="editAddress" placeholder="نشانی مرکز" />
-        <input id="editPhones" placeholder="شماره‌ها (با کاما جدا کنید)" />
-        <input id="editSite" placeholder="سایت مرکز (https://...)" />
-      </div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <button class="btn-dark" type="button" onclick="saveCenter()">ذخیره اطلاعات مرکز</button>
-        <button class="btn-light" type="button" onclick="saveDoctors()">ذخیره JSON پزشکان</button>
-        <button class="btn-light" type="button" onclick="resetAll()">بازگشت به پیش‌فرض</button>
-      </div>
-      <textarea id="jsonBox"></textarea>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
   <script>
-    const KEY = "jahad_doctors_app_v2";
-    const DEFAULT_STATE = {
-      center: {
-        name: "مرکز پزشکی جهاد",
-        address: "اهواز، استان خوزستان",
-        phones: ["09386926655", "061-32237003", "061-32237004", "061-32237005"],
-        site: "https://jahadmed.ir"
-      },
-      doctors: [
-        { r:1, name:"دکتر ناجی منشداوی", sp:"عمومی", days:"شنبه تا پنج‌شنبه صبح‌ها" },
-        { r:2, name:"دکتر مسن مکی‌نیا", sp:"رادیولوژیست", days:"شنبه تا پنج‌شنبه عصرها" },
-        { r:3, name:"دکتر مرتضی علوی", sp:"رادیولوژیست", days:"شنبه تا پنج‌شنبه صبح‌ها" },
-        { r:4, name:"دکتر علی‌اکبر صابری", sp:"سونوگرافیست", days:"شنبه تا پنج‌شنبه صبح‌ها" },
-        { r:5, name:"دکتر لیدا اصغری‌نژاد", sp:"متخصص قلب", days:"سه‌شنبه صبح‌ها" },
-        { r:6, name:"دکتر عاطفه پولاد", sp:"متخصص زنان", days:"روزهای زوج عصرها" },
-        { r:7, name:"دکتر راحله عباسی", sp:"متخصص زنان", days:"یکشنبه و سه‌شنبه عصرها" },
-        { r:8, name:"دکتر زهرا ممبینی", sp:"متخصص قلب", days:"همه‌روزه صبح‌ها به استثنای سه‌شنبه‌ها" },
-        { r:9, name:"دکتر اعظم فضلی‌پور", sp:"فوق‌تخصص ENT", days:"شنبه عصرها" },
-        { r:10, name:"دکتر علیرضا بشنام", sp:"متخصص ENT", days:"یکشنبه عصرها" },
-        { r:11, name:"دکتر دامون دهنوی", sp:"فوق‌تخصص گوارش", days:"یکشنبه و سه‌شنبه عصرها" },
-        { r:12, name:"دکتر احمد نژادسلامی", sp:"فوق‌تخصص گوارش", days:"روزهای زوج عصرها" },
-        { r:13, name:"دکتر محمدرضا مختاری", sp:"متخصص توان‌بخشی", days:"یکشنبه و سه‌شنبه صبح‌ها" },
-        { r:14, name:"دکتر سحر جمشیدی", sp:"متخصص نورولوژی", days:"روزهای زوج عصرها" },
-        { r:15, name:"دکتر سیدجواد موسوی", sp:"متخصص ارتوپد", days:"شنبه تا چهارشنبه عصرها" },
-        { r:16, name:"دکتر معتقدی لاریجانی", sp:"فوق‌تخصص غدد", days:"سه‌شنبه ۲ هفته اول ماه عصرها" },
-        { r:17, name:"دکتر امین سامانی", sp:"متخصص داخلی", days:"شنبه و سه‌شنبه عصرها" },
-        { r:18, name:"دکتر مکیه تنگستانی", sp:"فوق‌تخصص غدد", days:"شنبه عصرها" },
-        { r:19, name:"دکتر پیمان اسدی‌نیا", sp:"متخصص کلیه", days:"یکشنبه عصرها" },
-        { r:20, name:"دکتر روزبه‌فر", sp:"فیزیوتراپیست", days:"شنبه تا چهارشنبه عصرها" },
-        { r:21, name:"دکتر حاجی‌نجف", sp:"دکترای تغذیه", days:"دوشنبه و چهارشنبه عصرها" },
-        { r:22, name:"دکتر امین افتخار", sp:"متخصص کلیه", days:"شنبه و چهارشنبه عصرها" },
-        { r:23, name:"خانم پیرایش", sp:"شنوایی‌سنجی", days:"شنبه تا چهارشنبه عصرها" },
-        { r:24, name:"دکتر سارا جیشی", sp:"سونوگرافیست", days:"دو هفته اول ماه هرروز صبح‌ها" },
-        { r:25, name:"دکتر پردیس جوادی", sp:"سونوگرافیست", days:"دو هفته دوم ماه روزهای یکشنبه و سه‌شنبه" },
-        { r:26, name:"دکتر فاطمه بیت‌سیاح", sp:"عمومی", days:"شنبه، یکشنبه، سه‌شنبه و پنج‌شنبه عصرها" },
-        { r:27, name:"دکتر ویسی", sp:"عمومی", days:"دوشنبه و چهارشنبه عصرها" },
-        { r:28, name:"دکتر آب‌اب‌زاده", sp:"متخصص گوش و حلق و بینی", days:"سه‌شنبه عصرها" },
-        { r:29, name:"دکتر مصطفی بازرگانی", sp:"متخصص قلب و عروق", days:"متغیر عصرها" },
-        { r:30, name:"دکتر احمد اسکندری", sp:"سونوگرافیست", days:"یکشنبه و سه‌شنبه عصرها" },
-        { r:31, name:"دکتر اشرف سورانی", sp:"متخصص قلب و عروق", days:"دوشنبه و چهارشنبه عصرها" },
-        { r:32, name:"دکتر محمدحجت بذرافکن", sp:"فوق‌تخصص نفرولوژی", days:"شنبه عصرها" },
-        { r:33, name:"دکتر پیمان کوهی حبیبی ده‌کردی", sp:"متخصص توان‌بخشی", days:"یکشنبه و سه‌شنبه عصرها / پنج‌شنبه‌ها صبح" },
-        { r:34, name:"دکتر شکوفه مرشدی‌زاد", sp:"متخصص زنان", days:"پنج‌شنبه‌ها عصر" },
-        { r:35, name:"دکتر مریم دانش‌فر", sp:"متخصص زنان", days:"سه‌شنبه‌ها عصر" },
-        { r:36, name:"دکتر سیدحسن موسوی", sp:"متخصص عفونی", days:"دوشنبه و چهارشنبه عصرها" },
-        { r:37, name:"دکتر علی حجاری", sp:"متخصص گوش و حلق و بینی", days:"یکشنبه، دوشنبه و سه‌شنبه عصرها" },
-        { r:39, name:"جراح عمومی", sp:"جراح عمومی", days:"روزهای زوج عصرها" },
-        { r:40, name:"جراح عمومی", sp:"جراح عمومی", days:"— (نیاز به تکمیل)" }
-      ]
+    const INFO = {
+      name: "مرکز پزشکی جهاد", address: "اهواز، استان خوزستان",
+      phones: ["09386926655", "061-32237003", "061-32237004", "061-32237005"],
+      site: "https://jahadmed.ir"
     };
 
-    function loadState() {
-      try {
-        const s = localStorage.getItem(KEY);
-        return s ? JSON.parse(s) : structuredClone(DEFAULT_STATE);
-      } catch {
-        return structuredClone(DEFAULT_STATE);
-      }
-    }
+    const DOCS = [
+      { r:1, name:"دکتر ناجی منشداوی", sp:"عمومی", days:"شنبه تا پنج‌شنبه صبح‌ها" },
+      { r:2, name:"دکتر مسن مکی‌نیا", sp:"رادیولوژیست", days:"شنبه تا پنج‌شنبه عصرها" },
+      { r:3, name:"دکتر مرتضی علوی", sp:"رادیولوژیست", days:"شنبه تا پنج‌شنبه صبح‌ها" },
+      { r:4, name:"دکتر علی‌اکبر صابری", sp:"سونوگرافیست", days:"شنبه تا پنج‌شنبه صبح‌ها" },
+      { r:5, name:"دکتر لیدا اصغری‌نژاد", sp:"متخصص قلب", days:"سه‌شنبه صبح‌ها" },
+      { r:6, name:"دکتر عاطفه پولاد", sp:"متخصص زنان", days:"روزهای زوج عصرها" },
+      { r:7, name:"دکتر راحله عباسی", sp:"متخصص زنان", days:"یکشنبه و سه‌شنبه عصرها" },
+      { r:8, name:"دکتر زهرا ممبینی", sp:"متخصص قلب", days:"همه‌روزه صبح‌ها به استثنای سه‌شنبه‌ها" },
+      { r:9, name:"دکتر اعظم فضلی‌پور", sp:"فوق‌تخصص ENT", days:"شنبه عصرها" },
+      { r:10, name:"دکتر علیرضا بشنام", sp:"متخصص ENT", days:"یکشنبه عصرها" },
+      { r:11, name:"دکتر دامون دهنوی", sp:"فوق‌تخصص گوارش", days:"یکشنبه و سه‌شنبه عصرها" },
+      { r:12, name:"دکتر احمد نژادسلامی", sp:"فوق‌تخصص گوارش", days:"روزهای زوج عصرها" },
+      { r:13, name:"دکتر محمدرضا مختاری", sp:"متخصص توان‌بخشی", days:"یکشنبه و سه‌شنبه صبح‌ها" },
+      { r:14, name:"دکتر سحر جمشیدی", sp:"متخصص نورولوژی", days:"روزهای زوج عصرها" },
+      { r:15, name:"دکتر سیدجواد موسوی", sp:"متخصص ارتوپد", days:"شنبه تا چهارشنبه عصرها" },
+      { r:16, name:"دکتر معتقدی لاریجانی", sp:"فوق‌تخصص غدد", days:"سه‌شنبه ۲ هفته اول ماه عصرها" },
+      { r:17, name:"دکتر امین سامانی", sp:"متخصص داخلی", days:"شنبه و سه‌شنبه عصرها" },
+      { r:18, name:"دکتر مکیه تنگستانی", sp:"فوق‌تخصص غدد", days:"شنبه عصرها" },
+      { r:19, name:"دکتر پیمان اسدی‌نیا", sp:"متخصص کلیه", days:"یکشنبه عصرها" },
+      { r:20, name:"دکتر روزبه‌فر", sp:"فیزیوتراپیست", days:"شنبه تا چهارشنبه عصرها" },
+      { r:21, name:"دکتر حاجی‌نجف", sp:"دکترای تغذیه", days:"دوشنبه و چهارشنبه عصرها" },
+      { r:22, name:"دکتر امین افتخار", sp:"متخصص کلیه", days:"شنبه و چهارشنبه عصرها" },
+      { r:23, name:"خانم پیرایش", sp:"شنوایی‌سنجی", days:"شنبه تا چهارشنبه عصرها" },
+      { r:24, name:"دکتر سارا جیشی", sp:"سونوگرافیست", days:"دو هفته اول ماه هرروز صبح‌ها" },
+      { r:25, name:"دکتر پردیس جوادی", sp:"سونوگرافیست", days:"دو هفته دوم ماه روزهای یکشنبه و سه‌شنبه" },
+      { r:26, name:"دکتر فاطمه بیت‌سیاح", sp:"عمومی", days:"شنبه، یکشنبه، سه‌شنبه و پنج‌شنبه عصرها" },
+      { r:27, name:"دکتر ویسی", sp:"عمومی", days:"دوشنبه و چهارشنبه عصرها" },
+      { r:28, name:"دکتر آب‌اب‌زاده", sp:"متخصص گوش و حلق و بینی", days:"سه‌شنبه عصرها" },
+      { r:29, name:"دکتر مصطفی بازرگانی", sp:"متخصص قلب و عروق", days:"متغیر عصرها" },
+      { r:30, name:"دکتر احمد اسکندری", sp:"سونوگرافیست", days:"یکشنبه و سه‌شنبه عصرها" },
+      { r:31, name:"دکتر اشرف سورانی", sp:"متخصص قلب و عروق", days:"دوشنبه و چهارشنبه عصرها" },
+      { r:32, name:"دکتر محمدحجت بذرافکن", sp:"فوق‌تخصص نفرولوژی", days:"شنبه عصرها" },
+      { r:33, name:"دکتر پیمان کوهی حبیبی ده‌کردی", sp:"متخصص توان‌بخشی", days:"یکشنبه و سه‌شنبه عصرها / پنج‌شنبه‌ها صبح" },
+      { r:34, name:"دکتر شکوفه مرشدی‌زاد", sp:"متخصص زنان", days:"پنج‌شنبه‌ها عصر" },
+      { r:35, name:"دکتر مریم دانش‌فر", sp:"متخصص زنان", days:"سه‌شنبه‌ها عصر" },
+      { r:36, name:"دکتر سیدحسن موسوی", sp:"متخصص عفونی", days:"دوشنبه و چهارشنبه عصرها" },
+      { r:37, name:"دکتر علی حجاری", sp:"متخصص گوش و حلق و بینی", days:"یکشنبه، دوشنبه و سه‌شنبه عصرها" },
+      { r:39, name:"جراح عمومی", sp:"جراح عمومی", days:"روزهای زوج عصرها" },
+      { r:40, name:"جراح عمومی", sp:"جراح عمومی", days:"— (نیاز به تکمیل)" }
+    ];
 
-    let state = loadState();
     let activeShift = "all";
-
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(window._tt);
-      window._tt = setTimeout(() => el.classList.remove("show"), 2300);
-    }
 
     function badgeClass(sp) {
       if (sp.includes("زنان")) return "b-pink";
@@ -359,22 +125,22 @@
     }
 
     function renderHeader() {
-      document.title = "برنامه پزشکان - " + state.center.name;
-      document.getElementById("centerName").textContent = state.center.name;
-      document.getElementById("centerAddress").textContent = state.center.address;
+      document.title = "برنامه پزشکان - " + INFO.name;
+      document.getElementById("centerName").textContent = INFO.name;
+      document.getElementById("centerAddress").textContent = INFO.address;
       const chips = document.getElementById("centerChips");
       chips.innerHTML = "";
-      (state.center.phones || []).forEach(p => {
+      INFO.phones.forEach(p => {
         const a = document.createElement("a");
         a.className = "chip";
         a.href = "tel:" + p.replace(/-/g, "");
         a.textContent = "تماس: " + p;
         chips.appendChild(a);
       });
-      if (state.center.site) {
+      if (INFO.site) {
         const w = document.createElement("a");
         w.className = "chip";
-        w.href = state.center.site;
+        w.href = INFO.site;
         w.target = "_blank";
         w.rel = "noopener";
         w.textContent = "سایت مرکز";
@@ -384,16 +150,14 @@
 
     function renderSpecialties() {
       const sel = document.getElementById("sp");
-      const cur = sel.value;
-      const list = [...new Set(state.doctors.map(d => d.sp).filter(Boolean))];
+      const list = [...new Set(DOCS.map(d => d.sp).filter(Boolean))];
       sel.innerHTML = '<option value="">همه تخصص‌ها</option>' + list.map(x => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
-      sel.value = list.includes(cur) ? cur : "";
     }
 
     function renderGrid() {
       const q = document.getElementById("q").value.trim().toLowerCase();
       const sp = document.getElementById("sp").value;
-      const rows = state.doctors.filter(d => {
+      const rows = DOCS.filter(d => {
         const okSp = !sp || d.sp === sp;
         const okQ = !q || [d.r, d.name, d.sp, d.days].some(v => String(v).toLowerCase().includes(q));
         const okShift = activeShift === "all" ||
@@ -401,7 +165,7 @@
           (activeShift === "evening" && d.days.includes("عصر"));
         return okSp && okQ && okShift;
       });
-      document.getElementById("count").textContent = `نمایش ${rows.length} از ${state.doctors.length} پزشک`;
+      document.getElementById("count").textContent = `نمایش ${rows.length} از ${DOCS.length} پزشک`;
       document.getElementById("grid").innerHTML = rows.map(d => `
         <div class="doc-card">
           <div class="doc-head">
@@ -412,63 +176,6 @@
           <div class="doc-days">${esc(d.days)}</div>
         </div>
       `).join("");
-    }
-
-    function openQrModal() {
-      document.getElementById("qrModal").classList.add("open");
-      renderQR();
-    }
-    function openAdminModal() {
-      document.getElementById("editName").value = state.center.name;
-      document.getElementById("editAddress").value = state.center.address;
-      document.getElementById("editPhones").value = (state.center.phones || []).join(", ");
-      document.getElementById("editSite").value = state.center.site || "";
-      document.getElementById("jsonBox").value = JSON.stringify(state.doctors, null, 2);
-      document.getElementById("adminModal").classList.add("open");
-    }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-
-    function renderQR() {
-      const url = document.getElementById("qrUrl").value.trim() || "https://jahadmed.ir/doctors";
-      const src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=" + encodeURIComponent(url);
-      document.getElementById("qrBox").innerHTML = `<img src="${src}" alt="QR Code" width="220" height="220" /><div style="font-size:12px;color:#475569;margin-top:6px;">${esc(url)}</div>`;
-    }
-    function copyQrUrl() {
-      const url = document.getElementById("qrUrl").value.trim();
-      navigator.clipboard?.writeText(url);
-      toast("لینک کپی شد");
-    }
-
-    function saveCenter() {
-      state.center.name = document.getElementById("editName").value.trim() || "مرکز پزشکی جهاد";
-      state.center.address = document.getElementById("editAddress").value.trim();
-      state.center.phones = document.getElementById("editPhones").value.split(",").map(s => s.trim()).filter(Boolean);
-      state.center.site = document.getElementById("editSite").value.trim();
-      localStorage.setItem(KEY, JSON.stringify(state));
-      renderHeader();
-      toast("اطلاعات مرکز ذخیره شد");
-    }
-    function saveDoctors() {
-      try {
-        const parsed = JSON.parse(document.getElementById("jsonBox").value);
-        if (!Array.isArray(parsed)) throw new Error("باید آرایه باشد");
-        state.doctors = parsed;
-        localStorage.setItem(KEY, JSON.stringify(state));
-        renderSpecialties();
-        renderGrid();
-        toast("لیست پزشکان ذخیره شد");
-      } catch (e) {
-        toast("خطا در JSON: " + e.message);
-      }
-    }
-    function resetAll() {
-      state = structuredClone(DEFAULT_STATE);
-      localStorage.setItem(KEY, JSON.stringify(state));
-      renderHeader();
-      renderSpecialties();
-      renderGrid();
-      closeModal("adminModal");
-      toast("به لیست اولیه بازگشت");
     }
 
     document.getElementById("q").addEventListener("input", renderGrid);
